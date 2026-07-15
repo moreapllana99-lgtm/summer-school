@@ -14,6 +14,9 @@
   <meta name="twitter:description" content="Transform your ideas into beautiful, production-ready digital products in minutes.">
   <title>BuildAI — Build Anything with AI</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth/auth.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="auth/supabase.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
@@ -40,6 +43,8 @@
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <div class="nav-actions">
+          <a href="#" class="btn btn-ghost btn-sm" id="nav-login-btn">Login</a>
+          <a href="#" class="btn btn-primary btn-sm" id="nav-register-btn">Register</a>
           <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             GitHub
@@ -550,5 +555,116 @@
   </svg>
 
   <script src="script.js"></script>
+  <script src="auth/auth.js"></script>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- AUTH MODALS (glassmorphism)                     -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- LOGIN -->
+  <div class="auth-overlay" id="modal-login" aria-hidden="true">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="auth-close" aria-label="Close">&times;</button>
+      <h2 id="login-title">Welcome back</h2>
+      <p class="auth-sub">Sign in to your BuildAI account.</p>
+      <form id="loginForm">
+        <div class="auth-field" id="login-email-field">
+          <label for="login-email">Email</label>
+          <div class="auth-input-wrap">
+            <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <span class="auth-error"></span>
+        </div>
+        <div class="auth-field" id="login-password-field">
+          <label for="login-password">Password</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="login-password" placeholder="••••••••" required minlength="6" autocomplete="current-password">
+            <button type="button" class="auth-eye" tabindex="-1" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+              </svg>
+            </button>
+          </div>
+          <span class="auth-error"></span>
+        </div>
+        <div class="auth-forgot"><a href="#" id="forgot-password-link">Forgot password?</a></div>
+        <button type="submit" class="auth-submit" id="login-btn">Sign in</button>
+      </form>
+      <p class="auth-switch">Don't have an account? <a href="#" id="switch-to-register">Create one</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="auth-overlay" id="modal-register" aria-hidden="true">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="register-title">
+      <button class="auth-close" aria-label="Close">&times;</button>
+      <h2 id="register-title">Create your account</h2>
+      <p class="auth-sub">Start building with AI in under a minute.</p>
+      <form id="registerForm">
+        <div class="auth-field" id="reg-name-field">
+          <label for="reg-name">Full name</label>
+          <div class="auth-input-wrap">
+            <input type="text" id="reg-name" placeholder="Your name" required autocomplete="name">
+          </div>
+          <span class="auth-error"></span>
+        </div>
+        <div class="auth-field" id="reg-email-field">
+          <label for="reg-email">Email</label>
+          <div class="auth-input-wrap">
+            <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <span class="auth-error"></span>
+        </div>
+        <div class="auth-field" id="reg-password-field">
+          <label for="reg-password">Password</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="reg-password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+            <button type="button" class="auth-eye" tabindex="-1" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+              </svg>
+            </button>
+          </div>
+          <div class="strength-meter"><div class="strength-bar"></div></div>
+          <div class="strength-label"></div>
+          <span class="auth-error"></span>
+        </div>
+        <div class="auth-field" id="reg-confirm-field">
+          <label for="reg-confirm">Confirm password</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="reg-confirm" placeholder="Re-type your password" required minlength="6" autocomplete="new-password">
+          </div>
+          <span class="auth-error"></span>
+        </div>
+        <button type="submit" class="auth-submit" id="register-btn">Create account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="#" id="switch-to-login">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD -->
+  <div class="auth-overlay" id="modal-reset" aria-hidden="true">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+      <button class="auth-close" aria-label="Close">&times;</button>
+      <h2 id="reset-title">Reset your password</h2>
+      <p class="auth-sub">Enter your email and we'll send you a reset link.</p>
+      <form id="resetForm">
+        <div class="auth-field" id="reset-email-field">
+          <label for="reset-email">Email</label>
+          <div class="auth-input-wrap">
+            <input type="email" id="reset-email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <span class="auth-error"></span>
+        </div>
+        <button type="submit" class="auth-submit" id="reset-btn">Send reset link</button>
+      </form>
+      <p class="auth-switch"><a href="#" id="back-to-login">&larr; Back to sign in</a></p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 </body>
 </html>
